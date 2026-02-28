@@ -1,0 +1,45 @@
+﻿@model IEnumerable<TallerMecanicoWeb.Models.OrdenServicio>
+
+@{
+    ViewData["Title"] = "Órdenes de Servicio";
+}
+
+<h2>Órdenes de Servicio</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nueva Orden</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Folio</th>
+            <th>Número de Serie</th>
+            <th>Fecha Ingreso</th>
+            <th>Fecha Estimada</th>
+            <th>Fecha Real</th>
+            <th>Estado</th>
+            <th>Costo Total</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var orden in Model)
+        {
+            <tr>
+                <td>@orden.Folio</td>
+                <td>@orden.NumeroSerie</td>
+                <td>@(orden.FechaIngreso.HasValue? orden.FechaIngreso.Value.ToShortDateString() : "")</td>
+                <td>@(orden.FechaEstimada.HasValue? orden.FechaEstimada.Value.ToShortDateString() : "")</td>
+                <td>@(orden.FechaReal.HasValue? orden.FechaReal.Value.ToShortDateString() : "")</td>
+                <td>@orden.Estado</td>
+                <td>@orden.CostoTotal</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@orden.Folio" class="btn btn-sm btn-warning">Editar</a>
+                    <a asp-action="Details" asp-route-id="@orden.Folio" class="btn btn-sm btn-info">Detalles</a>
+                    <a asp-action="Delete" asp-route-id="@orden.Folio" class="btn btn-sm btn-danger">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

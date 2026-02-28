@@ -1,0 +1,31 @@
+﻿@model IEnumerable<TallerMecanicoWeb.Models.Servicio>
+
+<h2>Listado de Servicios</h2>
+
+<a asp-controller="Servicios" asp-action="Create" class="btn btn-success">Agregar Servicio</a>
+<a asp-controller="Clientes" asp-action="Index" class="btn btn-secondary">Ver Clientes</a>
+<a asp-controller="OrdenesServicio" asp-action="Index" class="btn btn-primary">Ver Órdenes</a>
+
+<table class="table mt-3 table-striped">
+    <thead class="thead-dark">
+        <tr>
+            <th>ID Servicio</th>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Costo Base</th>
+            <th>Tiempo Estimado (hrs)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var servicio in Model)
+        {
+            <tr>
+                <td>@servicio.IdServicio</td>
+                <td>@servicio.Nombre</td>
+                <td>@servicio.Descripcion</td>
+                <td>@servicio.CostoBase</td>
+                <td>@servicio.TiempoEstimado</td>
+            </tr>
+        }
+    </tbody>
+</table>
